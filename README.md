@@ -22,18 +22,17 @@
 
 **Professional Hash Cracker** is a powerful dictionary-attack tool designed to test password strength across multiple hashing algorithms. It leverages Python's `concurrent.futures` for multithreading, ensuring blazing-fast processing while keeping the frontend UI responsive with real-time progress updates via a sleek, modern interface.
 
-> **⚠️ Disclaimer:** This tool is created strictly for **educational purposes** and for testing the strength of your own passwords. Do not use this tool against systems you do not own or have explicit permission to test. The authors assume no liability for misuse.
 
 ---
 
 ## ✨ Features
 
-- 🚀 **Multiple Hash Algorithms:** Supports MD5, SHA1, SHA224, SHA256, SHA384, SHA512, NTLM, and MD4.
-- ⚡ **High Performance:** Multithreaded engine (up to 16 threads) for blazing-fast cracking.
-- 📊 **Real-Time Progress:** Dynamic progress bar showing hashes tested, speed (H/s), and estimated time remaining.
-- 🎨 **Modern UI:** Clean, dark-themed, responsive interface built with Vite and TypeScript.
-- 📁 **Large File Support:** Handles wordlists up to 500MB efficiently.
-- 🔧 **Auto-Install:** Automatically installs required dependencies (like `pycryptodome`) if missing.
+- **Multiple Hash Algorithms:** Supports MD5, SHA1, SHA224, SHA256, SHA384, SHA512, NTLM, and MD4.
+- **High Performance:** Multithreaded engine (up to 16 threads) for blazing-fast cracking.
+- **Real-Time Progress:** Dynamic progress bar showing hashes tested, speed (H/s), and estimated time remaining.
+- **Modern UI:** Clean, dark-themed, responsive interface built with Vite and TypeScript.
+- **Large File Support:** Handles wordlists up to 500MB efficiently.
+- **Auto-Install:** Automatically installs required dependencies (like `pycryptodome`) if missing.
 
 ---
 
@@ -61,7 +60,7 @@ Ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/Hash-Cracker.git
+git clone https://github.com/EdreesAmiree/Hash-Cracker.git
 cd Hash-Cracker
 2. Backend Setup
 Create a virtual environment and install Python dependencies:
