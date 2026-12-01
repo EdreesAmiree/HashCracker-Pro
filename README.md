@@ -60,8 +60,8 @@ Ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/EdreesAmiree/Hash-Cracker.git
-cd Hash-Cracker
+git clone https://github.com/EdreesAmiree/HashCracker-Pro.git
+cd HashCracker-Pro
 2. Backend Setup
 Create a virtual environment and install Python dependencies:
 
@@ -111,7 +111,7 @@ Click Start Cracking and watch the real-time progress bar!
 
 📂 Project Structure
 text
-Hash-Cracker/
+HashCracker-Pro/
 │
 ├── app.py                 # Main Flask Application entry point
 ├── hash_engine.py         # Core logic for hashing algorithms
