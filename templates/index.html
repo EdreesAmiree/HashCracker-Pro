@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Hash Cracker v2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Professional Hash Cracker v2</h1>
+            <p class="subtitle">Educational Hash Testing Tool</p>
+        </header>
+
+        <main class="main-content">
+            <section class="card hash-generator">
+                <h2>Hash Generator</h2>
+                <div class="form-group">
+                    <label for="plaintext">Plaintext Input</label>
+                    <input type="text" id="plaintext" placeholder="Enter text to hash..." class="input-field">
+                </div>
+                <button id="generateBtn" class="btn btn-primary">Generate Hashes</button>
+                
+                <div id="hashResults" class="results hidden">
+                    <h3>Generated Hashes</h3>
+                    <div class="hash-output">
+                        <div class="hash-item">
+                            <span class="hash-type">MD5</span>
+                            <code id="md5Hash" class="hash-value"></code>
+                        </div>
+                        <div class="hash-item">
+                            <span class="hash-type">SHA1</span>
+                            <code id="sha1Hash" class="hash-value"></code>
+                        </div>
+                        <div class="hash-item">
+                            <span class="hash-type">SHA256</span>
+                            <code id="sha256Hash" class="hash-value"></code>
+                        </div>
+                        <div class="hash-item">
+                            <span class="hash-type">SHA512</span>
+                            <code id="sha512Hash" class="hash-value"></code>
+                        </div>
+                        <div class="hash-item">
+                            <span class="hash-type">NTLM</span>
+                            <code id="ntlmHash" class="hash-value"></code>
+                        </div>
+                        <div class="hash-item">
+                            <span class="hash-type">MD4</span>
+                            <code id="md4Hash" class="hash-value"></code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card dictionary-attack">
+                <h2>Dictionary Attack</h2>
+                <div class="form-group">
+                    <label for="targetHash">Target Hash</label>
+                    <input type="text" id="targetHash" placeholder="Enter hash to crack..." class="input-field">
+                </div>
+                
+                <div class="form-group">
+                    <label for="hashType">Hash Type</label>
+                    <select id="hashType" class="select-field">
+                        <option value="md5">MD5</option>
+                        <option value="sha1">SHA1</option>
+                        <option value="sha224">SHA224</option>
+                        <option value="sha256">SHA256</option>
+                        <option value="sha384">SHA384</option>
+                        <option value="sha512">SHA512</option>
+                        <option value="ntlm">NTLM</option>
+                        <option value="md4">MD4</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="numThreads">CPU Threads: <span id="threadCount">4</span></label>
+                    <input type="range" id="numThreads" min="1" max="16" value="4" class="range-slider">
+                </div>
+                
+                <div class="form-group">
+                    <label for="wordlistFile">Wordlist File</label>
+                    <input type="file" id="wordlistFile" accept=".txt,.lst" class="file-input">
+                    <p class="file-info">Supports files up to 500MB</p>
+                </div>
+                
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">Start Attack</button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>Stop Attack</button>
+                </div>
+            </section>
+
+            <section class="card progress-monitor">
+                <h2>Progress Monitor</h2>
+                <div class="progress-grid">
+                    <div class="progress-item">
+                        <span class="progress-label">Hashes Tested</span>
+                        <span id="hashesTested" class="progress-value">0</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">Hashes/Second</span>
+                        <span id="hashesPerSecond" class="progress-value">0</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">Progress</span>
+                        <span id="progressPercent" class="progress-value">0%</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">Elapsed Time</span>
+                        <span id="elapsedTime" class="progress-value">0s</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">Current Password</span>
+                        <span id="currentPassword" class="progress-value">-</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">Remaining Time</span>
+                        <span id="remainingTime" class="progress-value">-</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">Chunks Processed</span>
+                        <span id="chunkCount" class="progress-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-container">
+                    <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+                </div>
+            </section>
+
+            <section id="resultSection" class="card result-section hidden">
+                <h2>Result</h2>
+                <div id="resultContent" class="result-content"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>For educational purposes and authorized testing only.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
